@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#B91C1C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>C4E | Crave for Excellence Educational Services</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="c4e-logo.png" />
+  <link rel="apple-touch-icon" href="c4e-logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #C8102E;
+      --primary-dark: #9B0B22;
+      --primary-light: #FEF2F2;
+      --dark: #111827;
+      --slate: #374151;
+      --muted: #6B7280;
+      --bg: #F3F4F6;
+      --card: #FFFFFF;
+      --border: #E5E7EB;
+      --success: #059669;
+      --warning: #D97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--dark);
+      padding-bottom: 78px;
+      min-height: 100vh;
+    }
+
+    /* App Header */
+    .app-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+    }
+
+    .install-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Container */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Banners */
+    .hero-card {
+      background: linear-gradient(135deg, #111827 0%, #1F2937 60%, #7F1D1D 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.15);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-size: 13px;
+      color: #D1D5DB;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-whatsapp {
+      background: #16A34A;
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-box .lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    /* Media & News Gallery */
+    .gallery-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .gallery-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+    .gallery-scroll::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 4px;
+    }
+
+    .gallery-card {
+      min-width: 255px;
+      max-width: 255px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      scroll-snap-align: start;
+      flex-shrink: 0;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: #E5E7EB;
+      display: block;
+    }
+
+    .gallery-card .caption {
+      padding: 10px 12px;
+    }
+
+    .gallery-card .tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .gallery-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 3px 0;
+      color: var(--dark);
+    }
+
+    .gallery-card p {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Advantage List */
+    .adv-list {
+      list-style: none;
+    }
+
+    .adv-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #F3F4F6;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--slate);
+    }
+
+    .adv-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .check-icon {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Director Profile */
+    .director-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .director-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .director-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .director-info h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .director-info .role {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .director-info p {
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.45;
+    }
+
+    /* Google Drive Resource Cards */
+    .resource-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--dark);
+      transition: border-color 0.2s;
+    }
+    .resource-item:hover {
+      border-color: var(--primary);
+    }
+    .res-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .res-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .res-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .res-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .res-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* YouTube Video Grid (Hidden automatically when no URLs are configured) */
+    .video-card {
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #000;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .video-meta {
+      padding: 10px 14px;
+    }
+    .video-meta h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* C4E-SAT Exam Engine */
+    .exam-header {
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 62px;
+      z-index: 90;
+    }
+    .timer-pill {
+      background: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    .q-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .q-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-dot.active {
+      border: 2px solid var(--dark);
+    }
+    .q-dot.answered {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 9px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .opt-label {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #F3F4F6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-label {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--slate);
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 0 8px;
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* Certificate Card */
+    .cert-box {
+      border: 2px dashed var(--primary);
+      background: #FFFBFB;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .scholarship-pill {
+      display: inline-block;
+      background: var(--success);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin: 8px 0;
+    }
+
+    /* Future Placeholder Badge */
+    .future-note {
+      background: #F9FAFB;
+      border: 1px dashed #D1D5DB;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="brand-box">
+      <img src="c4e-logo.png" alt="C4E Logo" class="brand-logo" onerror="this.style.display='none'" />
+      <div class="brand-text">
+        <h1>Crave for Excellence</h1>
+        <span>IIT-JEE &bull; NEET &bull; FOUNDATION</span>
+      </div>
+    </div>
+    <button id="installBtn" class="install-btn">+ Install App</button>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-section active">
+      <div class="hero-card">
+        <span class="hero-badge">Admissions Open &bull; 2027 Session</span>
+        <h2>Crack IIT-JEE &amp; NEET in Bulandshahr with IIT Delhi Mentorship</h2>
+        <p>Don't spend lakhs away from home. Get small-batch personal attention, daily doubt clearing, and proven results led by <strong>Jai Mittal (B.Tech &amp; M.Tech, IIT Delhi)</strong>.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="switchTab('tab-sat')">Take Free Scholarship Test</button>
+          <button class="btn btn-white" onclick="switchTab('tab-enquiry')">Book Free Demo</button>
+        </div>
+      </div>
+
+      <!-- Proven Track Record -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="num">AIR 26</div>
+          <div class="lbl">Best JEE Main Rank</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">279/300</div>
+          <div class="lbl">Highest JEE Score</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">99.4%</div>
+          <div class="lbl">CBSE Board Topper</div>
+        </div>
+      </div>
+
+      <!-- Media, Press & Selections Showcase -->
+      <div class="section-title">
+        <span>Selections &amp; Media Highlights</span>
+        <span style="font-size:11px; color:var(--muted); font-weight:600;">Swipe &rarr;</span>
+      </div>
+      <div class="gallery-scroll">
+        <div class="gallery-card">
+          <img src="news-amar-ujala.jpg" alt="Amar Ujala JEE Main News" />
+          <div class="caption">
+            <span class="tag">Press Coverage &bull; Amar Ujala</span>
+            <h4>7 C4E Students Qualify JEE Main</h4>
+            <p>Featured in Amar Ujala Bulandshahr for outstanding selection ratio in IIT-JEE Main.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="c4e-celebration.jpg" alt="C4E Toppers Celebration" />
+          <div class="caption">
+            <span class="tag">C4E Hall of Fame</span>
+            <h4>Celebration with Director Jai Mittal</h4>
+            <p>C4Eians celebrating JEE Main success at our K.P. Road, Bulandshahr center.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic YouTube Videos Section (Stays 100% hidden until URLs are added in CONFIG) -->
+      <div id="youtube-section" style="display:none;">
+        <div class="section-title">
+          <span>Demo Lectures &amp; Concept Videos</span>
+        </div>
+        <div id="youtube-container"></div>
+      </div>
+
+      <!-- Why C4E -->
+      <div class="card">
+        <div class="section-title">Why Students Choose C4E</div>
+        <ul class="adv-list">
+          <li><span class="check-icon">&#10003;</span><span><strong>Direct IIT Delhi Faculty:</strong> Learn concepts from scratch under Jai Mittal Sir (B.Tech &amp; M.Tech, IIT Delhi).</span></li>
+          <li><span class="check-icon">&#10003;</span><span><strong>Strictly Small Batches:</strong> Individual focus on every student's grasping speed—never lost in a crowd of 100+.</span></li>
+          <li><span class="check-icon">&#10003;</span><span><strong>School + Boards Sync:</strong> Evening classes so you never miss school, plus dedicated preparation for Class 12 CBSE/UP Boards.</span></li>
+          <li><span class="check-icon">&#10003;</span><span><strong>Stay in Bulandshahr:</strong> Save lakhs on hostel/PG expenses while studying in a safe, parent-monitored environment.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: C4E-SAT SCHOLARSHIP TEST ==================== -->
+    <section id="tab-sat" class="tab-section">
+      
+      <!-- Step 1: Registration & Instructions -->
+      <div id="sat-intro" class="card">
+        <span class="hero-badge">C4E-SAT 2027</span>
+        <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;">Free Scholarship-cum-Admission Test</h2>
+        <p style="font-size:13px; color:var(--slate); line-height:1.45; margin-bottom:14px;">
+          Test your conceptual foundation and win up to <strong>75% Merit Scholarship</strong> on C4E 2027 Classroom Courses (Class 11, Class 12 &amp; Dropper Batches).
+        </p>
+
+        <div style="background:#F9FAFB; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px; font-size:12.5px;">
+          <div style="margin-bottom:4px;">&#9201; <strong>Duration:</strong> 45 Minutes (Auto-submits when timer ends)</div>
+          <div style="margin-bottom:4px;">&#128221; <strong>Marking Scheme:</strong> +4 for Correct, -1 for Incorrect, 0 for Unattempted</div>
+          <div>&#127942; <strong>Instant Reward:</strong> Digital Scholarship Certificate on completion</div>
+        </div>
+
+        <div class="form-group">
+          <label>Student Full Name *</label>
+          <input type="text" id="sat-name" class="form-control" placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label>Current Class / Target *</label>
+          <select id="sat-class" class="form-control">
+            <option value="Class 10 Moving to 11 (2-Year JEE/NEET)">Class 10 Moving to 11 (2-Year Batch)</option>
+            <option value="Class 11 Moving to 12 (1-Year JEE/NEET)">Class 11 Moving to 12 (1-Year Batch)</option>
+            <option value="Class 12 Passed / Dropper Batch">Class 12 Passed / Dropper Batch</option>
+            <option value="Class 9 / 10 Foundation">Class 9 / 10 Foundation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mobile / WhatsApp Number *</label>
+          <input type="tel" id="sat-phone" class="form-control" placeholder="10-digit mobile number" maxlength="10" />
+        </div>
+
+        <button id="start-test-btn" class="btn btn-primary btn-block" onclick="startScholarshipTest()">
+          Start 45-Minute Test Now &rarr;
+        </button>
+        <p id="doc-load-status" style="font-size:11px; color:var(--muted); text-align:center; margin-top:8px;"></p>
+      </div>
+
+      <!-- Step 2: Active Test Interface -->
+      <div id="sat-exam" style="display:none;">
+        <div class="exam-header">
+          <div>
+            <div style="font-size:11px; color:#9CA3AF;">C4E-SAT LIVE</div>
+            <div style="font-size:13px; font-weight:700;" id="q-counter">Question 1 of 10</div>
+          </div>
+          <div class="timer-pill" id="timer-display">45:00</div>
+        </div>
+
+        <div class="q-palette" id="q-palette"></div>
+
+        <div class="card">
+          <div style="font-size:11px; font-weight:700; color:var(--primary); margin-bottom:6px;" id="q-subject">PHYSICS</div>
+          <div style="font-size:15px; font-weight:700; line-height:1.45; margin-bottom:14px;" id="q-text">Loading question...</div>
+          <div id="options-container"></div>
+
+          <div style="display:flex; justify-content:space-between; gap:10px; margin-top:16px;">
+            <button class="btn btn-outline" style="flex:1;" onclick="prevQuestion()">&larr; Previous</button>
+            <button class="btn btn-outline" style="flex:1;" onclick="clearResponse()">Clear</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="nextQuestion()">Next &rarr;</button>
+          </div>
+        </div>
+
+        <button class="btn btn-whatsapp" style="background:#111827;" onclick="confirmSubmitTest()">
+          Submit Final Test
+        </button>
+      </div>
+
+      <!-- Step 3: Scorecard & Scholarship Certificate -->
+      <div id="sat-result" style="display:none;">
+        <div class="cert-box">
+          <img src="c4e-logo.png" alt="C4E" style="height:36px; margin-bottom:6px;" onerror="this.style.display='none'" />
+          <div style="font-size:11px; font-weight:800; color:var(--primary); letter-spacing:0.8px;">C4E MERIT SCHOLARSHIP CERTIFICATE</div>
+          <h3 style="font-size:19px; font-weight:800; margin:6px 0;" id="res-student-name">Student Name</h3>
+          <div style="font-size:12px; color:var(--slate);" id="res-student-class">Class</div>
+          <div class="scholarship-pill" id="res-scholarship">40% Tuition Fee Scholarship Unlocked!</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:4px;">Valid for 2027 Session Admissions at C4E Bulandshahr</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="num" id="res-score">0</div>
+            <div class="lbl">Total Marks</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="res-correct" style="color:var(--success);">0</div>
+            <div class="lbl">Correct (+4)</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="res-wrong" style="color:var(--primary);">0</div>
+            <div class="lbl">Wrong (-1)</div>
+          </div>
+        </div>
+
+        <button class="btn btn-whatsapp" style="margin-bottom:10px;" onclick="claimScholarshipOnWhatsApp()">
+          Send Result on WhatsApp to Claim Scholarship
+        </button>
+        <button class="btn btn-outline btn-block" onclick="location.reload()">Back to Home</button>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: STUDY VAULT (GOOGLE DRIVE) ==================== -->
+    <section id="tab-study" class="tab-section">
+      <div class="section-title">
+        <span>C4E Study Vault &amp; Resources</span>
+      </div>
+      <p style="font-size:12.5px; color:var(--slate); margin-bottom:14px;">
+        Access free chapter notes, Daily Practice Problems (DPPs), and animated concept visualizers directly from C4E's Google Drive repository.
+      </p>
+
+      <a id="drive-notes-link" href="#" target="_blank" class="resource-item">
+        <div class="res-left">
+          <div class="res-icon">&#128218;</div>
+          <div>
+            <div class="res-title">Chapter-Wise Class Notes &amp; Formulas</div>
+            <div class="res-sub">Physics, Chemistry &amp; Maths PDF Handbooks</div>
+          </div>
+        </div>
+        <div class="res-arrow">Open &rarr;</div>
+      </a>
+
+      <a id="drive-practice-link" href="#" target="_blank" class="resource-item">
+        <div class="res-left">
+          <div class="res-icon">&#9997;</div>
+          <div>
+            <div class="res-title">Practice Exercises &amp; DPPs</div>
+            <div class="res-sub">JEE Main &amp; Advanced level problem sheets</div>
+          </div>
+        </div>
+        <div class="res-arrow">Open &rarr;</div>
+      </a>
+
+      <a id="drive-animations-link" href="#" target="_blank" class="resource-item">
+        <div class="res-left">
+          <div class="res-icon">&#127916;</div>
+          <div>
+            <div class="res-title">Animated Concept Videos</div>
+            <div class="res-sub">3D Physics &amp; Chemistry visual explanations</div>
+          </div>
+        </div>
+        <div class="res-arrow">Open &rarr;</div>
+      </a>
+
+      <div class="future-note" style="margin-top:16px;">
+        <strong>Student Portal Notice:</strong> Online weekly test series and student fee tracker modules will be activated in the upcoming academic update.
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ABOUT C4E & ENQUIRY ==================== -->
+    <section id="tab-enquiry" class="tab-section">
+      
+      <!-- Direct Enquiry Form -->
+      <div class="card">
+        <div class="section-title">Direct Admission Enquiry / Free Demo</div>
+        <p style="font-size:12.5px; color:var(--slate); margin-bottom:12px;">
+          Have questions about 2027 IIT-JEE / NEET batches or fee structure? Send a direct message to Jai Mittal Sir.
+        </p>
+
+        <div class="form-group">
+          <label>Student Name *</label>
+          <input type="text" id="enq-name" class="form-control" placeholder="Enter student's name" />
+        </div>
+        <div class="form-group">
+          <label>Class &amp; School *</label>
+          <input type="text" id="enq-class" class="form-control" placeholder="e.g., Class 11 - DPS Bulandshahr" />
+        </div>
+        <div class="form-group">
+          <label>Target Exam *</label>
+          <select id="enq-target" class="form-control">
+            <option value="IIT-JEE (Main & Advanced)">IIT-JEE (Main &amp; Advanced)</option>
+            <option value="NEET-UG (Medical)">NEET-UG (Medical)</option>
+            <option value="Class 9/10 Foundation + Olympiads">Class 9/10 Foundation + Olympiads</option>
+            <option value="Class 12 Boards + Entrance">Class 12 Boards + Entrance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message / Query (Optional)</label>
+          <input type="text" id="enq-msg" class="form-control" placeholder="e.g., Want to attend a free Physics demo class" />
+        </div>
+
+        <button class="btn btn-whatsapp" onclick="sendEnquiryWhatsApp()">
+          Send Direct Enquiry on WhatsApp
+        </button>
+      </div>
+
+      <!-- About Leadership -->
+      <div class="card">
+        <div class="section-title">About C4E Leadership</div>
+        
+        <div class="director-card">
+          <div class="director-avatar">JM</div>
+          <div class="director-info">
+            <h4>Jai Mittal</h4>
+            <div class="role">Founding Director &amp; Head - Academics</div>
+            <p>B.Tech &amp; M.Tech from <strong>IIT Delhi</strong> (2009); Second Masters in Management from Cass Business School, London (UK). National-level Mathematics Olympiad qualifier (Top 30 in India by CBSE) with 12+ years of IIT-JEE mentoring experience.</p>
+          </div>
+        </div>
+
+        <div class="director-card">
+          <div class="director-avatar">RM</div>
+          <div class="director-info">
+            <h4>Ranu Priya Mittal</h4>
+            <div class="role">Co-Founder &amp; Head - Management &amp; Admissions</div>
+            <p>MA in Education from Roehampton University (London, UK). Leads student counseling, parent coordination, and academic administration at C4E.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact & Address -->
+      <div class="card">
+        <div class="section-title">Visit C4E Campus</div>
+        <p style="font-size:13px; color:var(--slate); line-height:1.5; margin-bottom:10px;">
+          <strong>Crave for Excellence Educational Services (C4E)</strong><br />
+          1st Floor, Rama Hospital, Opposite Eidgah Market,<br />
+          Near Government Female Hospital, K.P. Road,<br />
+          Bulandshahr - 203001, Uttar Pradesh
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="tel:+918859298338" class="btn btn-outline" style="flex:1; font-size:12px;">&#128222; 8859298338</a>
+          <a href="tel:+918791974157" class="btn btn-outline" style="flex:1; font-size:12px;">&#128222; 8791974157</a>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('tab-home', this)">
+      <span class="nav-icon">&#127968;</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('tab-sat', this)">
+      <span class="nav-icon">&#127891;</span>
+      <span>Scholarship Test</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('tab-study', this)">
+      <span class="nav-icon">&#128193;</span>
+      <span>Study Vault</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('tab-enquiry', this)">
+      <span class="nav-icon">&#128172;</span>
+      <span>About &amp; Enquiry</span>
+    </button>
+  </nav>
+
+  <script>
+    /* =========================================================================
+       EASY CONFIGURATION SECTION (EDIT ONLY THESE LINKS WHEN NEEDED)
+       ========================================================================= */
+    const C4E_CONFIG = {
+      // 1. WhatsApp Number (with 91 country code, no + sign)
+      whatsappNumber: "918859298338",
+
+      // 2. Google Doc URL for Scholarship Test Questions (Must be Shared as "Anyone with the link can view")
+      // Format in Google Doc Table: Question | Option A | Option B | Option C | Option D | Correct Answer (A/B/C/D) | Subject
+      // Leave empty "" to use the built-in sample JEE/NEET test questions until your Google Doc is ready.
+      googleDocQuestionsUrl: "",
+
+      // 3. Test Timer in Minutes
+      testDurationMinutes: 45,
+
+      // 4. YouTube Video URLs (Paste YouTube links inside quotes when ready; leave "" to keep hidden)
+      youtubeVideos: [
+        { title: "Demo Lecture 1: Physics Concept Mastery", url: "" },
+        { title: "Demo Lecture 2: Chemistry Problem Solving", url: "" },
+        { title: "Demo Lecture 3: IIT-JEE Mathematics Strategy", url: "" }
+      ],
+
+      // 5. Google Drive Folder Links (Replace "#" with your actual Google Drive sharing links)
+      googleDriveLinks: {
+        notes: "https://drive.google.com/",
+        practice: "https://drive.google.com/",
+        animations: "https://drive.google.com/"
+      }
+    };
+
+    /* =========================================================================
+       FALLBACK QUESTIONS (Used automatically if Google Doc URL is empty/unreachable)
+       ========================================================================= */
+    const FALLBACK_QUESTIONS = [
+      {
+        subject: "PHYSICS",
+        question: "A particle moves along a straight line such that its displacement x at time t is given by x = t³ - 6t² + 3t + 4 meters. The velocity when acceleration is zero is:",
+        options: ["3 m/s", "-9 m/s", "-12 m/s", "42 m/s"],
+        answer: "B"
+      },
+      {
+        subject: "PHYSICS",
+        question: "Two bodies of masses m and 4m are moving with equal kinetic energies. The ratio of their linear momenta is:",
+        options: ["1 : 2", "1 : 4", "4 : 1", "1 : 1"],
+        answer: "A"
+      },
+      {
+        subject: "CHEMISTRY",
+        question: "Which of the following species has the shortest bond length?",
+        options: ["O₂", "O₂⁺", "O₂⁻", "O₂²⁻"],
+        answer: "B"
+      },
+      {
+        subject: "CHEMISTRY",
+        question: "The number of radial nodes in a 3p atomic orbital is:",
+        options: ["0", "1", "2", "3"],
+        answer: "B"
+      },
+      {
+        subject: "MATHEMATICS",
+        question: "If α and β are the roots of x² - 5x + 6 = 0, then the value of α³ + β³ is:",
+        options: ["35", "27", "65", "19"],
+        answer: "A"
+      },
+      {
+        subject: "MATHEMATICS",
+        question: "The number of 4-digit even numbers that can be formed using the digits 1, 2, 3, 4, 5 without repetition is:",
+        options: ["24", "48", "60", "120"],
+        answer: "B"
+      }
+    ];
+
+    /* =========================================================================
+       INITIALIZATION & YOUTUBE / DRIVE SETUP
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set Google Drive Links
+      document.getElementById("drive-notes-link").href = C4E_CONFIG.googleDriveLinks.notes;
+      document.getElementById("drive-practice-link").href = C4E_CONFIG.googleDriveLinks.practice;
+      document.getElementById("drive-animations-link").href = C4E_CONFIG.googleDriveLinks.animations;
+
+      // Render YouTube Section ONLY if at least 1 valid URL is present
+      renderYouTubeVideos();
+
+      // Register Service Worker for PWA install
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+    });
+
+    function extractYouTubeID(url) {
+      if (!url || !url.trim()) return null;
+      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+      const match = url.trim().match(regExp);
+      return (match && match[2].length === 11) ? match[2] : null;
+    }
+
+    function renderYouTubeVideos() {
+      const validVideos = C4E_CONFIG.youtubeVideos
+        .map(v => ({ title: v.title, id: extractYouTubeID(v.url) }))
+        .filter(v => v.id !== null);
+
+      const section = document.getElementById("youtube-section");
+      const container = document.getElementById("youtube-container");
+
+      if (validVideos.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      container.innerHTML = validVideos.map(v => `
+        <div class="video-card">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-meta">
+            <h4>${v.title}</h4>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       NAVIGATION & PWA INSTALL PROMPT
+       ========================================================================= */
+    function switchTab(tabId, navBtn) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(btn => btn.classList.remove("active"));
+      if (navBtn) {
+        navBtn.classList.add("active");
+      } else {
+        const indexMap = { "tab-home": 0, "tab-sat": 1, "tab-study": 2, "tab-enquiry": 3 };
+        const items = document.querySelectorAll(".nav-item");
+        if (items[indexMap[tabId]]) items[indexMap[tabId]].classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    let deferredPrompt;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("installBtn");
+      btn.style.display = "inline-block";
+      btn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          btn.style.display = "none";
+        }
+      });
+    });
+
+    /* =========================================================================
+       GOOGLE DOCS TABLE PARSER & C4E-SAT EXAM ENGINE
+       ========================================================================= */
+    let activeQuestions = [];
+    let userAnswers = [];
+    let currentQIndex = 0;
+    let timerInterval = null;
+    let secondsRemaining = C4E_CONFIG.testDurationMinutes * 60;
+    let studentInfo = { name: "", studentClass: "", phone: "" };
+
+    function extractGoogleDocId(url) {
+      if (!url) return null;
+      const match = url.match(/\/document\/d\/([a-zA-Z0-9-_]+)/);
+      return match ? match[1] : null;
+    }
+
+    async function fetchQuestionsFromGoogleDoc(docUrl) {
+      const docId = extractGoogleDocId(docUrl);
+      if (!docId) return null;
+
+      // Export Google Doc as HTML so we can parse its <table> rows cleanly
+      const exportUrl = `https://docs.google.com/document/d/${docId}/export?format=html`;
+      const response = await fetch(exportUrl);
+      if (!response.ok) throw new Error("Could not fetch Google Doc");
+
+      const htmlText = await response.text();
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, "text/html");
+      const rows = doc.querySelectorAll("table tr");
+
+      const parsed = [];
+      rows.forEach((row, idx) => {
+        const cells = Array.from(row.querySelectorAll("td, th")).map(c => c.innerText.trim());
+        // Expected columns: [Question, Option A, Option B, Option C, Option D, Answer (A/B/C/D), Optional Subject]
+        if (cells.length >= 6) {
+          const firstCellLower = cells[0].toLowerCase();
+          // Skip header row if present
+          if (idx === 0 && (firstCellLower.includes("question") || firstCellLower === "q" || firstCellLower === "s.no")) {
+            return;
+          }
+          const ansRaw = cells[5].toUpperCase().replace(/[^ABCD]/g, "");
+          if (cells[0] && ansRaw) {
+            parsed.push({
+              question: cells[0],
+              options: [cells[1], cells[2], cells[3], cells[4]],
+              answer: ansRaw.charAt(0),
+              subject: cells[6] ? cells[6].toUpperCase() : "APTITUDE / SCIENCE"
+            });
+          }
+        }
+      });
+
+      return parsed.length > 0 ? parsed : null;
+    }
+
+    async function startScholarshipTest() {
+      const name = document.getElementById("sat-name").value.trim();
+      const studentClass = document.getElementById("sat-class").value;
+      const phone = document.getElementById("sat-phone").value.trim();
+
+      if (!name || phone.length < 10) {
+        alert("Please enter your full name and a valid 10-digit mobile number to start the scholarship test.");
+        return;
+      }
+
+      studentInfo = { name, studentClass, phone };
+      const btn = document.getElementById("start-test-btn");
+      const status = document.getElementById("doc-load-status");
+      btn.disabled = true;
+      btn.innerText = "Loading Question Paper...";
+
+      try {
+        if (C4E_CONFIG.googleDocQuestionsUrl && C4E_CONFIG.googleDocQuestionsUrl.trim() !== "") {
+          status.innerText = "Fetching latest test paper from C4E server...";
+          const docQuestions = await fetchQuestionsFromGoogleDoc(C4E_CONFIG.googleDocQuestionsUrl);
+          activeQuestions = docQuestions || FALLBACK_QUESTIONS;
+        } else {
+          activeQuestions = FALLBACK_QUESTIONS;
+        }
+      } catch (err) {
+        console.warn("Using built-in test set:", err);
+        activeQuestions = FALLBACK_QUESTIONS;
+      }
+
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      currentQIndex = 0;
+      secondsRemaining = C4E_CONFIG.testDurationMinutes * 60;
+
+      document.getElementById("sat-intro").style.display = "none";
+      document.getElementById("sat-exam").style.display = "block";
+
+      buildPalette();
+      renderQuestion();
+      startTimer();
+    }
+
+    function buildPalette() {
+      const palette = document.getElementById("q-palette");
+      palette.innerHTML = activeQuestions.map((_, idx) => `
+        <button class="q-dot ${idx === 0 ? 'active' : ''}" id="qdot-${idx}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>
+      `).join("");
+    }
+
+    function updatePalette() {
+      activeQuestions.forEach((_, idx) => {
+        const dot = document.getElementById(`qdot-${idx}`);
+        dot.classList.toggle("active", idx === currentQIndex);
+        dot.classList.toggle("answered", userAnswers[idx] !== null);
+      });
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentQIndex];
+      document.getElementById("q-counter").innerText = `Question ${currentQIndex + 1} of ${activeQuestions.length}`;
+      document.getElementById("q-subject").innerText = q.subject || "C4E-SAT";
+      document.getElementById("q-text").innerText = q.question;
+
+      const labels = ["A", "B", "C", "D"];
+      const container = document.getElementById("options-container");
+      container.innerHTML = q.options.map((optText, i) => {
+        const letter = labels[i];
+        const isSelected = userAnswers[currentQIndex] === letter;
+        return `
+          <button class="option-btn ${isSelected ? 'selected' : ''}" onclick="selectOption('${letter}')">
+            <span class="opt-label">${letter}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join("");
+
+      updatePalette();
+    }
+
+    function selectOption(letter) {
+      userAnswers[currentQIndex] = letter;
+      renderQuestion();
+    }
+
+    function clearResponse() {
+      userAnswers[currentQIndex] = null;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < activeQuestions.length - 1) {
+        currentQIndex++;
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQIndex > 0) {
+        currentQIndex--;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentQIndex = idx;
+      renderQuestion();
+    }
+
+    function startTimer() {
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerUI();
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          alert("Time is up! Your C4E-SAT test is being submitted automatically.");
+          submitTest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(secondsRemaining / 60);
+      const secs = secondsRemaining % 60;
+      document.getElementById("timer-display").innerText =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function confirmSubmitTest() {
+      const attempted = userAnswers.filter(a => a !== null).length;
+      if (confirm(`You have attempted ${attempted} out of ${activeQuestions.length} questions. Submit test now?`)) {
+        submitTest();
+      }
+    }
+
+    let lastResultSummary = "";
+
+    function submitTest() {
+      clearInterval(timerInterval);
+
+      let correct = 0;
+      let wrong = 0;
+      activeQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] !== null) {
+          if (userAnswers[idx] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const totalMarks = (correct * 4) - (wrong * 1);
+      const maxMarks = activeQuestions.length * 4;
+      const percentage = maxMarks > 0 ? Math.max(0, Math.round((totalMarks / maxMarks) * 100)) : 0;
+
+      let scholarshipTier = "15% Merit Scholarship";
+      if (percentage >= 80) scholarshipTier = "75% Chairman's Merit Scholarship";
+      else if (percentage >= 60) scholarshipTier = "50% Merit Scholarship";
+      else if (percentage >= 40) scholarshipTier = "30% Merit Scholarship";
+
+      document.getElementById("res-student-name").innerText = studentInfo.name;
+      document.getElementById("res-student-class").innerText = `${studentInfo.studentClass} | Mob: ${studentInfo.phone}`;
+      document.getElementById("res-scholarship").innerText = `${scholarshipTier} Unlocked!`;
+      document.getElementById("res-score").innerText = `${totalMarks}/${maxMarks}`;
+      document.getElementById("res-correct").innerText = correct;
+      document.getElementById("res-wrong").innerText = wrong;
+
+      lastResultSummary =
+        `Hello C4E Team, I completed the C4E-SAT Online Scholarship Test.%0A` +
+        `*Name:* ${studentInfo.name}%0A` +
+        `*Class:* ${studentInfo.studentClass}%0A` +
+        `*Mobile:* ${studentInfo.phone}%0A` +
+        `*Score:* ${totalMarks}/${maxMarks} (Correct: ${correct}, Wrong: ${wrong})%0A` +
+        `*Scholarship Unlocked:* ${scholarshipTier}%0A` +
+        `Please guide me for 2027 admission counseling.`;
+
+      document.getElementById("sat-exam").style.display = "none";
+      document.getElementById("sat-result").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function claimScholarshipOnWhatsApp() {
+      window.open(`https://wa.me/${C4E_CONFIG.whatsappNumber}?text=${lastResultSummary}`, "_blank");
+    }
+
+    /* =========================================================================
+       DIRECT ENQUIRY ON WHATSAPP
+       ========================================================================= */
+    function sendEnquiryWhatsApp() {
+      const name = document.getElementById("enq-name").value.trim();
+      const sClass = document.getElementById("enq-class").value.trim();
+      const target = document.getElementById("enq-target").value;
+      const msg = document.getElementById("enq-msg").value.trim();
+
+      if (!name || !sClass) {
+        alert("Please enter Student Name and Class/School.");
+        return;
+      }
+
+      const text =
+        `Hello Jai Mittal Sir (C4E Bulandshahr), I want to enquire about 2027 Coaching Admissions.%0A` +
+        `*Student Name:* ${name}%0A` +
+        `*Class & School:* ${sClass}%0A` +
+        `*Target Exam:* ${target}%0A` +
+        (msg ? `*Query:* ${msg}` : ``);
+
+      window.open(`https://wa.me/${C4E_CONFIG.whatsappNumber}?text=${text}`, "_blank");
+    }
+  </script>
+</body>
+</html>
