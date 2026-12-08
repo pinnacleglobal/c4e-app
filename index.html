@@ -1012,15 +1012,51 @@
     const FALLBACK_QUESTIONS = [
       {
         subject: "PHYSICS",
-        question: "A particle moves along a straight line such that its displacement x at time t is given by x = t³ - 6t² + 3t + 4 meters. The velocity when acceleration is zero is:",
-        options: ["3 m/s", "-9 m/s", "-12 m/s", "42 m/s"],
+        question: "A car covers the first half of the total distance with speed 40 km/h and the second half with speed 60 km/h. What is its average speed for the entire journey?",
+        options: ["50 km/h", "48 km/h", "52 km/h", "45 km/h"],
         answer: "B"
       },
       {
         subject: "PHYSICS",
-        question: "Two bodies of masses m and 4m are moving with equal kinetic energies. The ratio of their linear momenta is:",
-        options: ["1 : 2", "1 : 4", "4 : 1", "1 : 1"],
+        question: "Two bodies of masses 1 kg and 4 kg are moving with equal kinetic energies. What is the ratio of the magnitudes of their linear momenta?",
+        options: ["1 : 4", "4 : 1", "1 : 2", "2 : 1"],
+        answer: "C"
+      },
+      {
+        subject: "PHYSICS",
+        question: "A wire of resistance 16 Ω is melted and drawn into a wire of half its original length. What is the resistance of the new wire?",
+        options: ["4 Ω", "8 Ω", "32 Ω", "64 Ω"],
         answer: "A"
+      },
+      {
+        subject: "PHYSICS",
+        question: "An object is placed at a distance of 15 cm in front of a convex mirror of focal length 30 cm. Where is the image formed?",
+        options: ["10 cm behind the mirror", "10 cm in front of the mirror", "30 cm behind the mirror", "15 cm behind the mirror"],
+        answer: "A"
+      },
+      {
+        subject: "PHYSICS",
+        question: "A particle moves along a straight line such that its displacement x (in meters) at time t (in seconds) is x = t³ − 6t² + 9t + 5. What is its velocity when acceleration becomes zero?",
+        options: ["0 m/s", "−3 m/s", "3 m/s", "9 m/s"],
+        answer: "B"
+      },
+      {
+        subject: "PHYSICS",
+        question: "Two resistors of 6 Ω and 12 Ω are connected in parallel across a 12 V battery. What is the total current drawn from the battery?",
+        options: ["1 A", "2 A", "3 A", "4 A"],
+        answer: "C"
+      },
+      {
+        subject: "PHYSICS",
+        question: "If the radius of the Earth shrinks by 2% while its mass remains constant, how does the acceleration due to gravity (g) on the surface change?",
+        options: ["Decreases by 2%", "Increases by 2%", "Decreases by 4%", "Increases by 4%"],
+        answer: "D"
+      },
+      {
+        subject: "CHEMISTRY",
+        question: "How many total atoms are present in 9 g of water (H₂O)? (Avogadro's number = Nₐ)",
+        options: ["0.5 Nₐ", "1.0 Nₐ", "1.5 Nₐ", "3.0 Nₐ"],
+        answer: "C"
       },
       {
         subject: "CHEMISTRY",
@@ -1030,21 +1066,69 @@
       },
       {
         subject: "CHEMISTRY",
-        question: "The number of radial nodes in a 3p atomic orbital is:",
+        question: "What is the IUPAC name of the organic compound CH₃–CH(CH₃)–CH₂–CH₂–OH?",
+        options: ["2-Methylbutan-4-ol", "3-Methylbutan-1-ol", "Pentan-2-ol", "2-Methylpentan-1-ol"],
+        answer: "B"
+      },
+      {
+        subject: "CHEMISTRY",
+        question: "Among the following oxides, which one is amphoteric in nature?",
+        options: ["Na₂O", "SO₂", "Al₂O₃", "CaO"],
+        answer: "C"
+      },
+      {
+        subject: "CHEMISTRY",
+        question: "What is the pH of a 0.001 M aqueous solution of HCl at 25°C assuming complete ionization?",
+        options: ["1", "2", "3", "11"],
+        answer: "C"
+      },
+      {
+        subject: "CHEMISTRY",
+        question: "How many radial nodes are present in a 3p atomic orbital?",
         options: ["0", "1", "2", "3"],
         answer: "B"
       },
       {
+        subject: "CHEMISTRY",
+        question: "Which of the following elements has the highest first ionization enthalpy?",
+        options: ["Boron (B)", "Carbon (C)", "Nitrogen (N)", "Oxygen (O)"],
+        answer: "C"
+      },
+      {
         subject: "MATHEMATICS",
-        question: "If α and β are the roots of x² - 5x + 6 = 0, then the value of α³ + β³ is:",
-        options: ["35", "27", "65", "19"],
+        question: "If α and β are the roots of the quadratic equation x² − 5x + 6 = 0, what is the value of α³ + β³?",
+        options: ["27", "35", "65", "19"],
+        answer: "B"
+      },
+      {
+        subject: "MATHEMATICS",
+        question: "How many 4-digit even numbers can be formed using the digits 1, 2, 3, 4, 5 without repetition?",
+        options: ["24", "48", "60", "120"],
+        answer: "B"
+      },
+      {
+        subject: "MATHEMATICS",
+        question: "If the 5th term of an Arithmetic Progression (A.P.) is 11 and the 9th term is 19, what is the sum of its first 10 terms?",
+        options: ["110", "120", "130", "140"],
+        answer: "B"
+      },
+      {
+        subject: "MATHEMATICS",
+        question: "If sin θ + cos θ = √2, where 0° < θ < 90°, what is the value of tan θ + cot θ?",
+        options: ["1", "√2", "2", "4"],
+        answer: "C"
+      },
+      {
+        subject: "MATHEMATICS",
+        question: "What is the area (in square units) of the triangle whose vertices are A(1, 2), B(4, 2), and C(4, 6)?",
+        options: ["6", "8", "10", "12"],
         answer: "A"
       },
       {
         subject: "MATHEMATICS",
-        question: "The number of 4-digit even numbers that can be formed using the digits 1, 2, 3, 4, 5 without repetition is:",
-        options: ["24", "48", "60", "120"],
-        answer: "B"
+        question: "A bag contains 4 red balls and 6 black balls. Two balls are drawn at random without replacement. What is the probability that both balls are red?",
+        options: ["2/15", "4/25", "1/5", "6/15"],
+        answer: "A"
       }
     ];
 
@@ -1150,15 +1234,40 @@
     }
 
     async function fetchQuestionsFromGoogleDoc(docUrl) {
-      const docId = extractGoogleDocId(docUrl);
-      if (!docId) return null;
+      if (!docUrl || !docUrl.trim()) return null;
 
-      // Export Google Doc as HTML so we can parse its <table> rows cleanly
-      const exportUrl = `https://docs.google.com/document/d/${docId}/export?format=html`;
-      const response = await fetch(exportUrl);
-      if (!response.ok) throw new Error("Could not fetch Google Doc");
+      let targetUrl = docUrl.trim();
+      if (!targetUrl.includes("/pub")) {
+        const docId = extractGoogleDocId(targetUrl);
+        if (!docId) return null;
+        targetUrl = `https://docs.google.com/document/d/${docId}/export?format=html`;
+      }
 
-      const htmlText = await response.text();
+      // Try direct fetch first, then CORS-enabled gateways so standard Google Doc share links work in browsers
+      const candidateUrls = [
+        targetUrl,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+      ];
+
+      let htmlText = null;
+      for (const u of candidateUrls) {
+        try {
+          const response = await fetch(u);
+          if (response.ok) {
+            const txt = await response.text();
+            if (txt && txt.includes("<table")) {
+              htmlText = txt;
+              break;
+            }
+          }
+        } catch (e) {
+          // Try next gateway
+        }
+      }
+
+      if (!htmlText) throw new Error("Could not fetch Google Doc");
+
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, "text/html");
       const rows = doc.querySelectorAll("table tr");
