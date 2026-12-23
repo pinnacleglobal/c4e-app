@@ -1,4 +1,4 @@
-const CACHE_NAME = 'c4e-app-v2';
+const CACHE_NAME = 'c4e-app-v3';
 const ASSETS = [
   './',
   './index.html',
