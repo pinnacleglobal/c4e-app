@@ -1175,7 +1175,7 @@
 
       // 3. Google Apps Script Web App URL to SAVE Scholarship Test results into the "Admission Test" sheet tab
       // NOTE: Paste your deployed Apps Script Web App URL below (instructions provided in chat).
-      scholarshipSaveScriptUrl: "",
+      scholarshipSaveScriptUrl: "https://script.google.com/macros/s/AKfycbz9uSfQ7knnx8IIisDYRg4aIWyndB5UK3OW6FsGbz3fyX3BQZHjdhmmkvVARFzyzzqp4w/exec",
 
       // 4. Scholarship Test Timer (30 Minutes)
       testDurationMinutes: 30,
@@ -1422,12 +1422,8 @@
         } else {
           if (c === '"') { inQuotes = true; }
           else if (c === ',') { row.push(field.trim()); field = ""; }
-          else if (c === '
-' || c === '
-') {
-            if (c === '
-' && next === '
-') i++;
+         else if (c === '\n' || c === '\r') {
+         if (c === '\r' && next === '\n') i++;
             row.push(field.trim());
             rows.push(row);
             row = [];
