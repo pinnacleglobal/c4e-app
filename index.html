@@ -397,6 +397,7 @@
       text-decoration: none;
       color: var(--dark);
       transition: border-color 0.2s;
+      cursor: pointer;
     }
     .resource-item:hover {
       border-color: var(--primary);
@@ -417,6 +418,7 @@
       justify-content: center;
       font-size: 18px;
       font-weight: 800;
+      flex-shrink: 0;
     }
     .res-title {
       font-size: 14px;
@@ -431,6 +433,41 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Student Profile Banner inside Locked Study Vault */
+    .student-banner {
+      background: linear-gradient(135deg, #111827, #1F2937);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .student-banner .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .student-banner .s-name {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .student-banner .logout-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .student-meta {
+      font-size: 11.5px;
+      color: #D1D5DB;
+      line-height: 1.5;
     }
 
     /* YouTube Video Grid (Hidden automatically when no URLs are configured) */
@@ -461,7 +498,7 @@
       font-weight: 700;
     }
 
-    /* C4E-SAT Exam Engine */
+    /* Exam Engine */
     .exam-header {
       background: var(--dark);
       color: #fff;
@@ -545,6 +582,35 @@
       color: #fff;
     }
 
+    /* Demo Questions Card */
+    .demo-q-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .demo-q-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .demo-q-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .demo-q-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--dark);
+      margin: 4px 0 6px;
+      line-height: 1.45;
+    }
+    .demo-opts {
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
     /* Form Controls */
     .form-group {
       margin-bottom: 12px;
@@ -625,6 +691,30 @@
       margin: 8px 0;
     }
 
+    /* Alert / Error Boxes */
+    .error-msg {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .info-box {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
     /* Future Placeholder Badge */
     .future-note {
       background: #F9FAFB;
@@ -634,6 +724,36 @@
       font-size: 11.5px;
       color: var(--muted);
       text-align: center;
+    }
+
+    .tests-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .flt-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .flt-card:hover {
+      border-color: var(--primary);
+    }
+    .flt-card .flt-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+    .flt-card .flt-sub {
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 700;
     }
   </style>
 </head>
@@ -681,28 +801,13 @@
         </div>
       </div>
 
-      <!-- Media, Press & Selections Showcase -->
+      <!-- Dynamic Media, Press & Selections Gallery (Edit photos in C4E_CONFIG.homePhotos) -->
       <div class="section-title">
-        <span>Selections &amp; Media Highlights</span>
+        <span>Selections, News &amp; Campus Gallery</span>
         <span style="font-size:11px; color:var(--muted); font-weight:600;">Swipe &rarr;</span>
       </div>
-      <div class="gallery-scroll">
-        <div class="gallery-card">
-          <img src="news-amar-ujala.jpg" alt="Amar Ujala JEE Main News" />
-          <div class="caption">
-            <span class="tag">Press Coverage &bull; Amar Ujala</span>
-            <h4>7 C4E Students Qualify JEE Main</h4>
-            <p>Featured in Amar Ujala Bulandshahr for outstanding selection ratio in IIT-JEE Main.</p>
-          </div>
-        </div>
-        <div class="gallery-card">
-          <img src="c4e-celebration.jpg" alt="C4E Toppers Celebration" />
-          <div class="caption">
-            <span class="tag">C4E Hall of Fame</span>
-            <h4>Celebration with Director Jai Mittal</h4>
-            <p>C4Eians celebrating JEE Main success at our K.P. Road, Bulandshahr center.</p>
-          </div>
-        </div>
+      <div class="gallery-scroll" id="home-gallery-container">
+        <!-- Populated automatically from C4E_CONFIG.homePhotos -->
       </div>
 
       <!-- Dynamic YouTube Videos Section (Stays 100% hidden until URLs are added in CONFIG) -->
@@ -733,13 +838,13 @@
         <span class="hero-badge">C4E-SAT 2027</span>
         <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;">Free Scholarship-cum-Admission Test</h2>
         <p style="font-size:13px; color:var(--slate); line-height:1.45; margin-bottom:14px;">
-          Test your conceptual foundation and win up to <strong>75% Merit Scholarship</strong> on C4E 2027 Classroom Courses (Class 11, Class 12 &amp; Dropper Batches).
+          Test your conceptual foundation and win up to <strong>50% Merit Scholarship</strong> on tuition fees for C4E 2027 Classroom Courses.
         </p>
 
         <div style="background:#F9FAFB; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px; font-size:12.5px;">
-          <div style="margin-bottom:4px;">&#9201; <strong>Duration:</strong> 45 Minutes (Auto-submits when timer ends)</div>
+          <div style="margin-bottom:4px;">&#9201; <strong>Duration:</strong> 30 Minutes (Auto-submits when timer ends)</div>
           <div style="margin-bottom:4px;">&#128221; <strong>Marking Scheme:</strong> +4 for Correct, -1 for Incorrect, 0 for Unattempted</div>
-          <div>&#127942; <strong>Instant Reward:</strong> Digital Scholarship Certificate on completion</div>
+          <div>&#127942; <strong>Max Online Scholarship:</strong> Up to 50% on Tuition Fees (Give the offline test at C4E center for higher scholarships!)</div>
         </div>
 
         <div class="form-group">
@@ -749,10 +854,9 @@
         <div class="form-group">
           <label>Current Class / Target *</label>
           <select id="sat-class" class="form-control">
-            <option value="Class 10 Moving to 11 (2-Year JEE/NEET)">Class 10 Moving to 11 (2-Year Batch)</option>
-            <option value="Class 11 Moving to 12 (1-Year JEE/NEET)">Class 11 Moving to 12 (1-Year Batch)</option>
-            <option value="Class 12 Passed / Dropper Batch">Class 12 Passed / Dropper Batch</option>
-            <option value="Class 9 / 10 Foundation">Class 9 / 10 Foundation</option>
+            <option value="10_to_11">Class 10 Moving to 11 (2-Year JEE/NEET)</option>
+            <option value="11_to_12">Class 11 Moving to 12 (1-Year JEE/NEET)</option>
+            <option value="dropper">Class 12 Passed / Dropper Batch</option>
           </select>
         </div>
         <div class="form-group">
@@ -761,19 +865,19 @@
         </div>
 
         <button id="start-test-btn" class="btn btn-primary btn-block" onclick="startScholarshipTest()">
-          Start 45-Minute Test Now &rarr;
+          Start 30-Minute Test Now &rarr;
         </button>
         <p id="doc-load-status" style="font-size:11px; color:var(--muted); text-align:center; margin-top:8px;"></p>
       </div>
 
-      <!-- Step 2: Active Test Interface -->
+      <!-- Step 2: Active Test Interface (Shared by C4E-SAT & Full Length Tests) -->
       <div id="sat-exam" style="display:none;">
         <div class="exam-header">
           <div>
-            <div style="font-size:11px; color:#9CA3AF;">C4E-SAT LIVE</div>
-            <div style="font-size:13px; font-weight:700;" id="q-counter">Question 1 of 10</div>
+            <div style="font-size:11px; color:#9CA3AF;" id="exam-mode-label">C4E-SAT LIVE</div>
+            <div style="font-size:13px; font-weight:700;" id="q-counter">Question 1 of 20</div>
           </div>
-          <div class="timer-pill" id="timer-display">45:00</div>
+          <div class="timer-pill" id="timer-display">30:00</div>
         </div>
 
         <div class="q-palette" id="q-palette"></div>
@@ -799,11 +903,14 @@
       <div id="sat-result" style="display:none;">
         <div class="cert-box">
           <img src="c4e-logo.png" alt="C4E" style="height:36px; margin-bottom:6px;" onerror="this.style.display='none'" />
-          <div style="font-size:11px; font-weight:800; color:var(--primary); letter-spacing:0.8px;">C4E MERIT SCHOLARSHIP CERTIFICATE</div>
+          <div style="font-size:11px; font-weight:800; color:var(--primary); letter-spacing:0.8px;" id="res-cert-heading">C4E MERIT SCHOLARSHIP CERTIFICATE</div>
           <h3 style="font-size:19px; font-weight:800; margin:6px 0;" id="res-student-name">Student Name</h3>
           <div style="font-size:12px; color:var(--slate);" id="res-student-class">Class</div>
-          <div class="scholarship-pill" id="res-scholarship">40% Tuition Fee Scholarship Unlocked!</div>
-          <p style="font-size:12px; color:var(--muted); margin-top:4px;">Valid for 2027 Session Admissions at C4E Bulandshahr</p>
+          <div class="scholarship-pill" id="res-scholarship">Up to 50% Tuition Fee Scholarship Unlocked!</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:4px;" id="res-validity-note">Valid for 2027 Session Admissions at C4E Bulandshahr</p>
+          <div class="info-box" id="res-offline-note">
+            <strong>Want more than 50% scholarship?</strong> Visit our K.P. Road, Bulandshahr coaching center to take the <strong>offline scholarship test</strong> for higher merit waivers.
+          </div>
         </div>
 
         <div class="stats-grid">
@@ -821,59 +928,137 @@
           </div>
         </div>
 
+        <p id="sheet-save-status" style="font-size:11px; color:var(--muted); text-align:center; margin-bottom:10px;"></p>
+
         <button class="btn btn-whatsapp" style="margin-bottom:10px;" onclick="claimScholarshipOnWhatsApp()">
           Send Result on WhatsApp to Claim Scholarship
         </button>
-        <button class="btn btn-outline btn-block" onclick="location.reload()">Back to Home</button>
+        <button class="btn btn-outline btn-block" onclick="resetTestUI()">Back to Home</button>
       </div>
 
     </section>
 
-    <!-- ==================== TAB 3: STUDY VAULT (GOOGLE DRIVE) ==================== -->
+    <!-- ==================== TAB 3: STUDY VAULT (LOCKED + FREE DEMO) ==================== -->
     <section id="tab-study" class="tab-section">
-      <div class="section-title">
-        <span>C4E Study Vault &amp; Resources</span>
+      
+      <!-- 1. LOCKED STUDENT STUDY VAULT -->
+      <div id="vault-login-box" class="card">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <span style="font-size:24px;">&#128274;</span>
+          <div>
+            <h2 style="font-size:17px; font-weight:800; line-height:1.2;">Student Study Vault</h2>
+            <span style="font-size:11.5px; color:var(--primary); font-weight:600;">For Currently Enrolled C4E Students Only</span>
+          </div>
+        </div>
+        <p style="font-size:12.5px; color:var(--slate); margin-bottom:12px; line-height:1.45;">
+          Enter your unique C4E Login ID (provided in the Admission Register) to unlock chapter-wise notes, DPPs, animated videos, and full-length mock tests.
+        </p>
+
+        <div class="form-group">
+          <label>Student Login ID *</label>
+          <input type="text" id="vault-login-id" class="form-control" placeholder="Enter your Login ID" autocomplete="off" />
+        </div>
+        <button id="vault-login-btn" class="btn btn-primary btn-block" onclick="loginToStudyVault()">
+          Unlock Study Vault &rarr;
+        </button>
+        <div id="vault-login-error" class="error-msg"></div>
       </div>
-      <p style="font-size:12.5px; color:var(--slate); margin-bottom:14px;">
-        Access free chapter notes, Daily Practice Problems (DPPs), and animated concept visualizers directly from C4E's Google Drive repository.
-      </p>
 
-      <a id="drive-notes-link" href="#" target="_blank" class="resource-item">
-        <div class="res-left">
-          <div class="res-icon">&#128218;</div>
-          <div>
-            <div class="res-title">Chapter-Wise Class Notes &amp; Formulas</div>
-            <div class="res-sub">Physics, Chemistry &amp; Maths PDF Handbooks</div>
+      <!-- UNLOCKED CONTENT (Shown only after valid login from Admission Register) -->
+      <div id="vault-unlocked-content" style="display:none;">
+        <div class="student-banner">
+          <div class="top-row">
+            <div class="s-name" id="sv-student-name">Welcome, Student</div>
+            <button class="logout-btn" onclick="logoutStudyVault()">Lock / Logout</button>
+          </div>
+          <div class="student-meta">
+            <div><strong>Admission No:</strong> <span id="sv-adm-no">-</span> &nbsp;|&nbsp; <strong>Class:</strong> <span id="sv-class">-</span></div>
+            <div><strong>Father's Name:</strong> <span id="sv-father">-</span> &nbsp;|&nbsp; <strong>Phone:</strong> <span id="sv-phone">-</span></div>
           </div>
         </div>
-        <div class="res-arrow">Open &rarr;</div>
-      </a>
 
-      <a id="drive-practice-link" href="#" target="_blank" class="resource-item">
-        <div class="res-left">
-          <div class="res-icon">&#9997;</div>
-          <div>
-            <div class="res-title">Practice Exercises &amp; DPPs</div>
-            <div class="res-sub">JEE Main &amp; Advanced level problem sheets</div>
-          </div>
+        <div class="section-title">
+          <span>Enrolled Study Resources</span>
         </div>
-        <div class="res-arrow">Open &rarr;</div>
-      </a>
 
-      <a id="drive-animations-link" href="#" target="_blank" class="resource-item">
-        <div class="res-left">
-          <div class="res-icon">&#127916;</div>
-          <div>
-            <div class="res-title">Animated Concept Videos</div>
-            <div class="res-sub">3D Physics &amp; Chemistry visual explanations</div>
+        <a id="drive-notes-link" href="#" target="_blank" class="resource-item">
+          <div class="res-left">
+            <div class="res-icon">&#128218;</div>
+            <div>
+              <div class="res-title">Chapter-Wise Notes &amp; Question Bank</div>
+              <div class="res-sub">Physics, Chemistry &amp; Maths PDF Handbooks</div>
+            </div>
           </div>
-        </div>
-        <div class="res-arrow">Open &rarr;</div>
-      </a>
+          <div class="res-arrow">Open &rarr;</div>
+        </a>
 
-      <div class="future-note" style="margin-top:16px;">
-        <strong>Student Portal Notice:</strong> Online weekly test series and student fee tracker modules will be activated in the upcoming academic update.
+        <a id="drive-practice-link" href="#" target="_blank" class="resource-item">
+          <div class="res-left">
+            <div class="res-icon">&#9997;</div>
+            <div>
+              <div class="res-title">Daily Practice Problems (DPPs)</div>
+              <div class="res-sub">Topic-wise JEE Main &amp; Advanced sheets</div>
+            </div>
+          </div>
+          <div class="res-arrow">Open &rarr;</div>
+        </a>
+
+        <a id="drive-animations-link" href="#" target="_blank" class="resource-item">
+          <div class="res-left">
+            <div class="res-icon">&#127916;</div>
+            <div>
+              <div class="res-title">Animated Concept Videos</div>
+              <div class="res-sub">Visual Physics &amp; Chemistry explanations</div>
+            </div>
+          </div>
+          <div class="res-arrow">Open &rarr;</div>
+        </a>
+
+        <!-- 8 Full Length Tests (Each card appears automatically when its Google Doc link is added in C4E_CONFIG) -->
+        <div id="flt-section" style="display:none; margin-top:16px;">
+          <div class="section-title">
+            <span>Full-Length Mock Tests</span>
+          </div>
+          <div class="tests-grid" id="flt-container"></div>
+        </div>
       </div>
+
+      <!-- 2. FREE DEMO SECTION (Separate from locked login — visible to all visitors) -->
+      <div class="card" style="margin-top:16px;">
+        <span class="hero-badge" style="background:var(--dark);">Open to All &bull; No Login Required</span>
+        <div class="section-title" style="margin-bottom:4px;">Free Demo Questions</div>
+        <p style="font-size:12.5px; color:var(--slate); margin-bottom:10px; line-height:1.45;">
+          Try these conceptual questions from C4E's study material. <strong>Answers &amp; step-by-step solutions</strong> are shared directly on WhatsApp!
+        </p>
+
+        <div id="free-demo-list">
+          <div class="demo-q-item">
+            <div class="demo-q-tag">Physics &bull; Kinematics</div>
+            <div class="demo-q-text">1. A ball is thrown vertically upwards with speed u. What is the ratio of the distance covered in the last second of ascent to the distance covered in the first second of descent?</div>
+            <div class="demo-opts">(A) 1 : 1 &nbsp;&nbsp; (B) 1 : 2 &nbsp;&nbsp; (C) 2 : 1 &nbsp;&nbsp; (D) Depends on u</div>
+          </div>
+          <div class="demo-q-item">
+            <div class="demo-q-tag">Chemistry &bull; Atomic Structure</div>
+            <div class="demo-q-text">2. Which set of quantum numbers (n, l, m, s) is NOT permissible for an electron in an atom?</div>
+            <div class="demo-opts">(A) (3, 2, -2, +½) &nbsp;&nbsp; (B) (4, 0, 0, -½) &nbsp;&nbsp; (C) (3, 3, 0, +½) &nbsp;&nbsp; (D) (2, 1, +1, -½)</div>
+          </div>
+          <div class="demo-q-item">
+            <div class="demo-q-tag">Mathematics &bull; Quadratics</div>
+            <div class="demo-q-text">3. If the roots of x² − bx + c = 0 are two consecutive integers, then what is the value of b² − 4c?</div>
+            <div class="demo-opts">(A) 0 &nbsp;&nbsp; (B) 1 &nbsp;&nbsp; (C) 2 &nbsp;&nbsp; (D) 4</div>
+          </div>
+          <div class="demo-q-item">
+            <div class="demo-q-tag">Physics &bull; Electricity</div>
+            <div class="demo-q-text">4. Three identical bulbs are connected in parallel across a constant voltage source. If one bulb fuses, what happens to the brightness of the remaining two bulbs?</div>
+            <div class="demo-opts">(A) Increases &nbsp;&nbsp; (B) Decreases &nbsp;&nbsp; (C) Remains unchanged &nbsp;&nbsp; (D) Becomes zero</div>
+          </div>
+        </div>
+
+        <button class="btn btn-whatsapp" style="margin-top:14px;" onclick="askDemoAnswersOnWhatsApp()">
+          Ask Answers &amp; Solutions on WhatsApp
+        </button>
+      </div>
+
     </section>
 
     <!-- ==================== TAB 4: ABOUT C4E & ENQUIRY ==================== -->
@@ -966,7 +1151,7 @@
       <span>Scholarship Test</span>
     </button>
     <button class="nav-item" onclick="switchTab('tab-study', this)">
-      <span class="nav-icon">&#128193;</span>
+      <span class="nav-icon">&#128274;</span>
       <span>Study Vault</span>
     </button>
     <button class="nav-item" onclick="switchTab('tab-enquiry', this)">
@@ -983,160 +1168,119 @@
       // 1. WhatsApp Number (with 91 country code, no + sign)
       whatsappNumber: "918859298338",
 
-      // 2. Google Doc URL for Scholarship Test Questions (Must be Shared as "Anyone with the link can view")
-      // Format in Google Doc Table: Question | Option A | Option B | Option C | Option D | Correct Answer (A/B/C/D) | Subject
-      // Leave empty "" to use the built-in sample JEE/NEET test questions until your Google Doc is ready.
-      googleDocQuestionsUrl: "https://docs.google.com/document/d/1ZPnQ-jcIRhBF7v-EDAXV8ydYaS98fiFoCH0IsXf9PF4/edit?usp=sharing",
+      // 2. Google Sheet for Admission Register Login (Sheet MUST be shared as "Anyone with the link can view")
+      // Reads columns: A=Adm No, C=Student Name, D=Father Name, E=Phone, F=Class, G=Left?(Yes/No), H=Login Code
+      admissionSheetId: "1fE_-7uwqBYE9jo1SuWxKNvkeRidoY2972Cb884Gf9hQ",
+      admissionSheetName: "Admission Register",
 
-      // 3. Test Timer in Minutes
-      testDurationMinutes: 45,
+      // 3. Google Apps Script Web App URL to SAVE Scholarship Test results into the "Admission Test" sheet tab
+      // NOTE: Paste your deployed Apps Script Web App URL below (instructions provided in chat).
+      scholarshipSaveScriptUrl: "",
 
-      // 4. YouTube Video URLs (Paste YouTube links inside quotes when ready; leave "" to keep hidden)
+      // 4. Scholarship Test Timer (30 Minutes)
+      testDurationMinutes: 30,
+
+      // 5. Google Doc URLs for Scholarship Tests (Format: Question | Opt A | Opt B | Opt C | Opt D | Ans | Subject)
+      // - Class 10 Moving to 11 uses scholarshipDoc10to11
+      // - Class 11 Moving to 12 AND Class 12 Pass / Dropper BOTH use scholarshipDoc11to12
+      scholarshipDoc10to11: "https://docs.google.com/document/d/1ZPnQ-jcIRhBF7v-EDAXV8ydYaS98fiFoCH0IsXf9PF4/edit?usp=sharing",
+      scholarshipDoc11to12: "", // <-- NOTE: Paste Class 11->12 / Dropper Google Doc link here when ready
+
+      // 6. Home Page Photo & News Gallery (Add more photo objects anytime!)
+      // Upload your image files to the same GitHub repository folder and list the filename in `src`.
+      homePhotos: [
+        {
+          src: "news-amar-ujala.jpg",
+          tag: "Press Coverage • Amar Ujala",
+          title: "7 C4E Students Qualify JEE Main",
+          desc: "Featured in Amar Ujala Bulandshahr for outstanding selection ratio in IIT-JEE Main."
+        },
+        {
+          src: "c4e-celebration.jpg",
+          tag: "C4E Hall of Fame",
+          title: "Celebration with Director Jai Mittal",
+          desc: "C4Eians celebrating JEE Main success at our K.P. Road, Bulandshahr center."
+        },
+        // Add more photos below when you upload them to GitHub (they hide automatically if file doesn't exist):
+        {
+          src: "c4e-photo-3.jpg",
+          tag: "Classroom & Mentoring",
+          title: "Small-Batch Personal Guidance",
+          desc: "Focused IIT-JEE & NEET classes with daily doubt resolution in Bulandshahr."
+        },
+        {
+          src: "c4e-photo-4.jpg",
+          tag: "Media & Awards",
+          title: "Academic Excellence at C4E",
+          desc: "Consistent top ranks in JEE Main, JEE Advanced & CBSE Boards."
+        }
+      ],
+
+      // 7. YouTube Video URLs (Paste YouTube links inside quotes when ready; leave "" to keep hidden)
       youtubeVideos: [
         { title: "Demo Lecture 1: Physics Concept Mastery", url: "" },
         { title: "Demo Lecture 2: Chemistry Problem Solving", url: "" },
         { title: "Demo Lecture 3: IIT-JEE Mathematics Strategy", url: "" }
       ],
 
-      // 5. Google Drive Folder Links (Replace "#" with your actual Google Drive sharing links)
+      // 8. Google Drive Links for LOCKED Study Vault
+      // NOTE: Replace "#" with your actual Google Drive folder sharing links later
       googleDriveLinks: {
-        notes: "https://drive.google.com/",
-        practice: "https://drive.google.com/",
-        animations: "https://drive.google.com/"
-      }
+        notes: "#",        // <-- PASTE Chapter-wise Notes & Question Bank Drive link here
+        practice: "#",     // <-- PASTE DPPs Drive link here
+        animations: "#"    // <-- PASTE Animated Videos Drive link here
+      },
+
+      // 9. 8 Full-Length Mock Tests (Shown inside LOCKED Study Vault ONLY when a link is pasted)
+      // Format for each Google Doc: Question | Option A | Option B | Option C | Option D | Answer | Subject
+      fullLengthTests: [
+        { title: "Full Length Test 1", durationMinutes: 180, docUrl: "" }, // <-- PASTE Google Doc link
+        { title: "Full Length Test 2", durationMinutes: 180, docUrl: "" },
+        { title: "Full Length Test 3", durationMinutes: 180, docUrl: "" },
+        { title: "Full Length Test 4", durationMinutes: 180, docUrl: "" },
+        { title: "Full Length Test 5", durationMinutes: 180, docUrl: "" },
+        { title: "Full Length Test 6", durationMinutes: 180, docUrl: "" },
+        { title: "Full Length Test 7", durationMinutes: 180, docUrl: "" },
+        { title: "Full Length Test 8", durationMinutes: 180, docUrl: "" }
+      ]
     };
 
     /* =========================================================================
-       FALLBACK QUESTIONS (Used automatically if Google Doc URL is empty/unreachable)
+       20-QUESTION BUILT-IN BACKUP FOR 10 -> 11 SCHOLARSHIP TEST
        ========================================================================= */
-    const FALLBACK_QUESTIONS = [
-      {
-        subject: "PHYSICS",
-        question: "A car covers the first half of the total distance with speed 40 km/h and the second half with speed 60 km/h. What is its average speed for the entire journey?",
-        options: ["50 km/h", "48 km/h", "52 km/h", "45 km/h"],
-        answer: "B"
-      },
-      {
-        subject: "PHYSICS",
-        question: "Two bodies of masses 1 kg and 4 kg are moving with equal kinetic energies. What is the ratio of the magnitudes of their linear momenta?",
-        options: ["1 : 4", "4 : 1", "1 : 2", "2 : 1"],
-        answer: "C"
-      },
-      {
-        subject: "PHYSICS",
-        question: "A wire of resistance 16 Ω is melted and drawn into a wire of half its original length. What is the resistance of the new wire?",
-        options: ["4 Ω", "8 Ω", "32 Ω", "64 Ω"],
-        answer: "A"
-      },
-      {
-        subject: "PHYSICS",
-        question: "An object is placed at a distance of 15 cm in front of a convex mirror of focal length 30 cm. Where is the image formed?",
-        options: ["10 cm behind the mirror", "10 cm in front of the mirror", "30 cm behind the mirror", "15 cm behind the mirror"],
-        answer: "A"
-      },
-      {
-        subject: "PHYSICS",
-        question: "A particle moves along a straight line such that its displacement x (in meters) at time t (in seconds) is x = t³ − 6t² + 9t + 5. What is its velocity when acceleration becomes zero?",
-        options: ["0 m/s", "−3 m/s", "3 m/s", "9 m/s"],
-        answer: "B"
-      },
-      {
-        subject: "PHYSICS",
-        question: "Two resistors of 6 Ω and 12 Ω are connected in parallel across a 12 V battery. What is the total current drawn from the battery?",
-        options: ["1 A", "2 A", "3 A", "4 A"],
-        answer: "C"
-      },
-      {
-        subject: "PHYSICS",
-        question: "If the radius of the Earth shrinks by 2% while its mass remains constant, how does the acceleration due to gravity (g) on the surface change?",
-        options: ["Decreases by 2%", "Increases by 2%", "Decreases by 4%", "Increases by 4%"],
-        answer: "D"
-      },
-      {
-        subject: "CHEMISTRY",
-        question: "How many total atoms are present in 9 g of water (H₂O)? (Avogadro's number = Nₐ)",
-        options: ["0.5 Nₐ", "1.0 Nₐ", "1.5 Nₐ", "3.0 Nₐ"],
-        answer: "C"
-      },
-      {
-        subject: "CHEMISTRY",
-        question: "Which of the following species has the shortest bond length?",
-        options: ["O₂", "O₂⁺", "O₂⁻", "O₂²⁻"],
-        answer: "B"
-      },
-      {
-        subject: "CHEMISTRY",
-        question: "What is the IUPAC name of the organic compound CH₃–CH(CH₃)–CH₂–CH₂–OH?",
-        options: ["2-Methylbutan-4-ol", "3-Methylbutan-1-ol", "Pentan-2-ol", "2-Methylpentan-1-ol"],
-        answer: "B"
-      },
-      {
-        subject: "CHEMISTRY",
-        question: "Among the following oxides, which one is amphoteric in nature?",
-        options: ["Na₂O", "SO₂", "Al₂O₃", "CaO"],
-        answer: "C"
-      },
-      {
-        subject: "CHEMISTRY",
-        question: "What is the pH of a 0.001 M aqueous solution of HCl at 25°C assuming complete ionization?",
-        options: ["1", "2", "3", "11"],
-        answer: "C"
-      },
-      {
-        subject: "CHEMISTRY",
-        question: "How many radial nodes are present in a 3p atomic orbital?",
-        options: ["0", "1", "2", "3"],
-        answer: "B"
-      },
-      {
-        subject: "CHEMISTRY",
-        question: "Which of the following elements has the highest first ionization enthalpy?",
-        options: ["Boron (B)", "Carbon (C)", "Nitrogen (N)", "Oxygen (O)"],
-        answer: "C"
-      },
-      {
-        subject: "MATHEMATICS",
-        question: "If α and β are the roots of the quadratic equation x² − 5x + 6 = 0, what is the value of α³ + β³?",
-        options: ["27", "35", "65", "19"],
-        answer: "B"
-      },
-      {
-        subject: "MATHEMATICS",
-        question: "How many 4-digit even numbers can be formed using the digits 1, 2, 3, 4, 5 without repetition?",
-        options: ["24", "48", "60", "120"],
-        answer: "B"
-      },
-      {
-        subject: "MATHEMATICS",
-        question: "If the 5th term of an Arithmetic Progression (A.P.) is 11 and the 9th term is 19, what is the sum of its first 10 terms?",
-        options: ["110", "120", "130", "140"],
-        answer: "B"
-      },
-      {
-        subject: "MATHEMATICS",
-        question: "If sin θ + cos θ = √2, where 0° < θ < 90°, what is the value of tan θ + cot θ?",
-        options: ["1", "√2", "2", "4"],
-        answer: "C"
-      },
-      {
-        subject: "MATHEMATICS",
-        question: "What is the area (in square units) of the triangle whose vertices are A(1, 2), B(4, 2), and C(4, 6)?",
-        options: ["6", "8", "10", "12"],
-        answer: "A"
-      },
-      {
-        subject: "MATHEMATICS",
-        question: "A bag contains 4 red balls and 6 black balls. Two balls are drawn at random without replacement. What is the probability that both balls are red?",
-        options: ["2/15", "4/25", "1/5", "6/15"],
-        answer: "A"
-      }
+    const FALLBACK_QUESTIONS_10_TO_11 = [
+      { subject: "PHYSICS", question: "A car covers the first half of the total distance with speed 40 km/h and the second half with speed 60 km/h. What is its average speed for the entire journey?", options: ["50 km/h", "48 km/h", "52 km/h", "45 km/h"], answer: "B" },
+      { subject: "PHYSICS", question: "Two bodies of masses 1 kg and 4 kg are moving with equal kinetic energies. What is the ratio of the magnitudes of their linear momenta?", options: ["1 : 4", "4 : 1", "1 : 2", "2 : 1"], answer: "C" },
+      { subject: "PHYSICS", question: "A wire of resistance 16 Ω is melted and drawn into a wire of half its original length. What is the resistance of the new wire?", options: ["4 Ω", "8 Ω", "32 Ω", "64 Ω"], answer: "A" },
+      { subject: "PHYSICS", question: "An object is placed at a distance of 15 cm in front of a convex mirror of focal length 30 cm. Where is the image formed?", options: ["10 cm behind the mirror", "10 cm in front of the mirror", "30 cm behind the mirror", "15 cm behind the mirror"], answer: "A" },
+      { subject: "PHYSICS", question: "A particle moves along a straight line such that its displacement x (in meters) at time t (in seconds) is x = t³ − 6t² + 9t + 5. What is its velocity when acceleration becomes zero?", options: ["0 m/s", "−3 m/s", "3 m/s", "9 m/s"], answer: "B" },
+      { subject: "PHYSICS", question: "Two resistors of 6 Ω and 12 Ω are connected in parallel across a 12 V battery. What is the total current drawn from the battery?", options: ["1 A", "2 A", "3 A", "4 A"], answer: "C" },
+      { subject: "PHYSICS", question: "If the radius of the Earth shrinks by 2% while its mass remains constant, how does the acceleration due to gravity (g) on the surface change?", options: ["Decreases by 2%", "Increases by 2%", "Decreases by 4%", "Increases by 4%"], answer: "D" },
+      { subject: "CHEMISTRY", question: "How many total atoms are present in 9 g of water (H₂O)? (Avogadro's number = Nₐ)", options: ["0.5 Nₐ", "1.0 Nₐ", "1.5 Nₐ", "3.0 Nₐ"], answer: "C" },
+      { subject: "CHEMISTRY", question: "Which of the following species has the shortest bond length?", options: ["O₂", "O₂⁺", "O₂⁻", "O₂²⁻"], answer: "B" },
+      { subject: "CHEMISTRY", question: "What is the IUPAC name of the organic compound CH₃–CH(CH₃)–CH₂–CH₂–OH?", options: ["2-Methylbutan-4-ol", "3-Methylbutan-1-ol", "Pentan-2-ol", "2-Methylpentan-1-ol"], answer: "B" },
+      { subject: "CHEMISTRY", question: "Among the following oxides, which one is amphoteric in nature?", options: ["Na₂O", "SO₂", "Al₂O₃", "CaO"], answer: "C" },
+      { subject: "CHEMISTRY", question: "What is the pH of a 0.001 M aqueous solution of HCl at 25°C assuming complete ionization?", options: ["1", "2", "3", "11"], answer: "C" },
+      { subject: "CHEMISTRY", question: "How many radial nodes are present in a 3p atomic orbital?", options: ["0", "1", "2", "3"], answer: "B" },
+      { subject: "CHEMISTRY", question: "Which of the following elements has the highest first ionization enthalpy?", options: ["Boron (B)", "Carbon (C)", "Nitrogen (N)", "Oxygen (O)"], answer: "C" },
+      { subject: "MATHEMATICS", question: "If α and β are the roots of the quadratic equation x² − 5x + 6 = 0, what is the value of α³ + β³?", options: ["27", "35", "65", "19"], answer: "B" },
+      { subject: "MATHEMATICS", question: "How many 4-digit even numbers can be formed using the digits 1, 2, 3, 4, 5 without repetition?", options: ["24", "48", "60", "120"], answer: "B" },
+      { subject: "MATHEMATICS", question: "If the 5th term of an Arithmetic Progression (A.P.) is 11 and the 9th term is 19, what is the sum of its first 10 terms?", options: ["110", "120", "130", "140"], answer: "B" },
+      { subject: "MATHEMATICS", question: "If sin θ + cos θ = √2, where 0° < θ < 90°, what is the value of tan θ + cot θ?", options: ["1", "√2", "2", "4"], answer: "C" },
+      { subject: "MATHEMATICS", question: "What is the area (in square units) of the triangle whose vertices are A(1, 2), B(4, 2), and C(4, 6)?", options: ["6", "8", "10", "12"], answer: "A" },
+      { subject: "MATHEMATICS", question: "A bag contains 4 red balls and 6 black balls. Two balls are drawn at random without replacement. What is the probability that both balls are red?", options: ["2/15", "4/25", "1/5", "6/15"], answer: "A" }
     ];
 
     /* =========================================================================
-       INITIALIZATION & YOUTUBE / DRIVE SETUP
+       INITIALIZATION
        ========================================================================= */
+    let loggedInStudent = null;
+
     document.addEventListener("DOMContentLoaded", () => {
-      // Set Google Drive Links
+      // Populate Home Gallery
+      renderHomeGallery();
+
+      // Set Google Drive Links inside Locked Vault
       document.getElementById("drive-notes-link").href = C4E_CONFIG.googleDriveLinks.notes;
       document.getElementById("drive-practice-link").href = C4E_CONFIG.googleDriveLinks.practice;
       document.getElementById("drive-animations-link").href = C4E_CONFIG.googleDriveLinks.animations;
@@ -1144,11 +1288,37 @@
       // Render YouTube Section ONLY if at least 1 valid URL is present
       renderYouTubeVideos();
 
-      // Register Service Worker for PWA install
+      // Render 8 Full-Length Tests ONLY if links are provided
+      renderFullLengthTests();
+
+      // Check saved login session
+      try {
+        const saved = localStorage.getItem("c4e_student_session");
+        if (saved) {
+          loggedInStudent = JSON.parse(saved);
+          showUnlockedVault(loggedInStudent);
+        }
+      } catch (e) {}
+
+      // Register Service Worker
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("sw.js").catch(() => {});
       }
     });
+
+    function renderHomeGallery() {
+      const container = document.getElementById("home-gallery-container");
+      container.innerHTML = C4E_CONFIG.homePhotos.map(p => `
+        <div class="gallery-card">
+          <img src="${p.src}" alt="${p.title}" onerror="this.closest('.gallery-card').style.display='none'" />
+          <div class="caption">
+            <span class="tag">${p.tag}</span>
+            <h4>${p.title}</h4>
+            <p>${p.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
 
     function extractYouTubeID(url) {
       if (!url || !url.trim()) return null;
@@ -1164,12 +1334,10 @@
 
       const section = document.getElementById("youtube-section");
       const container = document.getElementById("youtube-container");
-
       if (validVideos.length === 0) {
         section.style.display = "none";
         return;
       }
-
       section.style.display = "block";
       container.innerHTML = validVideos.map(v => `
         <div class="video-card">
@@ -1179,6 +1347,24 @@
           <div class="video-meta">
             <h4>${v.title}</h4>
           </div>
+        </div>
+      `).join("");
+    }
+
+    function renderFullLengthTests() {
+      const activeTests = C4E_CONFIG.fullLengthTests.filter(t => t.docUrl && t.docUrl.trim() !== "");
+      const section = document.getElementById("flt-section");
+      const container = document.getElementById("flt-container");
+
+      if (activeTests.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+      section.style.display = "block";
+      container.innerHTML = activeTests.map((t, idx) => `
+        <div class="flt-card" onclick="startFullLengthTest(${idx})">
+          <div class="flt-title">${t.title}</div>
+          <div class="flt-sub">${t.durationMinutes} Mins &bull; Start &rarr;</div>
         </div>
       `).join("");
     }
@@ -1218,14 +1404,161 @@
     });
 
     /* =========================================================================
-       GOOGLE DOCS TABLE PARSER & C4E-SAT EXAM ENGINE
+       STUDY VAULT LOGIN (GOOGLE SHEET: "Admission Register")
+       Columns: A(0)=Adm No, C(2)=Name, D(3)=Father, E(4)=Phone, F(5)=Class, G(6)=Left?(Yes/No), H(7)=Login Code
+       ========================================================================= */
+    function parseCSV(csvText) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      for (let i = 0; i < csvText.length; i++) {
+        const c = csvText[i];
+        const next = csvText[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') { field += '"'; i++; }
+          else if (c === '"') { inQuotes = false; }
+          else { field += c; }
+        } else {
+          if (c === '"') { inQuotes = true; }
+          else if (c === ',') { row.push(field.trim()); field = ""; }
+          else if (c === '
+' || c === '
+') {
+            if (c === '
+' && next === '
+') i++;
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+          } else { field += c; }
+        }
+      }
+      if (field || row.length) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    async function loginToStudyVault() {
+      const loginInput = document.getElementById("vault-login-id").value.trim();
+      const errBox = document.getElementById("vault-login-error");
+      const btn = document.getElementById("vault-login-btn");
+
+      errBox.style.display = "none";
+      if (!loginInput) {
+        errBox.innerText = "Please enter your Student Login ID.";
+        errBox.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Verifying Login ID...";
+
+      try {
+        const csvUrl = `https://docs.google.com/spreadsheets/d/${C4E_CONFIG.admissionSheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(C4E_CONFIG.admissionSheetName)}`;
+        const candidateUrls = [
+          csvUrl,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(csvUrl)}`,
+          `https://corsproxy.io/?${encodeURIComponent(csvUrl)}`
+        ];
+
+        let csvText = null;
+        for (const u of candidateUrls) {
+          try {
+            const resp = await fetch(u);
+            if (resp.ok) {
+              const txt = await resp.text();
+              if (txt && txt.includes(",")) {
+                csvText = txt;
+                break;
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (!csvText) {
+          throw new Error("Could not connect to Admission Register sheet. Ensure it is shared as Anyone with the link (Viewer).");
+        }
+
+        const rows = parseCSV(csvText);
+        let matched = null;
+
+        // Start from row 2 (index 1)
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const code = (r[7] || "").trim(); // Column H
+          if (code && code.toLowerCase() === loginInput.toLowerCase()) {
+            const leftStatus = (r[6] || "").trim().toLowerCase(); // Column G
+            if (leftStatus === "yes") {
+              matched = { blocked: true };
+            } else {
+              matched = {
+                blocked: false,
+                admNo: (r[0] || "").trim(),       // Column A
+                name: (r[2] || "").trim(),        // Column C
+                fatherName: (r[3] || "").trim(),  // Column D
+                phone: (r[4] || "").trim(),       // Column E
+                studentClass: (r[5] || "").trim(),// Column F
+                loginId: code
+              };
+            }
+            break;
+          }
+        }
+
+        if (!matched || matched.blocked) {
+          errBox.innerText = "Invalid Login ID. Please check your ID or contact C4E office.";
+          errBox.style.display = "block";
+        } else {
+          loggedInStudent = matched;
+          localStorage.setItem("c4e_student_session", JSON.stringify(matched));
+          showUnlockedVault(matched);
+        }
+      } catch (err) {
+        errBox.innerText = "Unable to verify right now. Please check your internet connection and try again.";
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Unlock Study Vault →";
+      }
+    }
+
+    function showUnlockedVault(student) {
+      document.getElementById("vault-login-box").style.display = "none";
+      document.getElementById("vault-unlocked-content").style.display = "block";
+      document.getElementById("sv-student-name").innerText = `Welcome, ${student.name || "Student"}`;
+      document.getElementById("sv-adm-no").innerText = student.admNo || "-";
+      document.getElementById("sv-class").innerText = student.studentClass || "-";
+      document.getElementById("sv-father").innerText = student.fatherName || "-";
+      document.getElementById("sv-phone").innerText = student.phone || "-";
+    }
+
+    function logoutStudyVault() {
+      loggedInStudent = null;
+      localStorage.removeItem("c4e_student_session");
+      document.getElementById("vault-login-id").value = "";
+      document.getElementById("vault-login-box").style.display = "block";
+      document.getElementById("vault-unlocked-content").style.display = "none";
+    }
+
+    function askDemoAnswersOnWhatsApp() {
+      const text = `Hello Jai Mittal Sir (C4E Bulandshahr), I attempted the Free Demo Questions in the C4E App. Kindly share the answers and step-by-step solutions.`;
+      window.open(`https://wa.me/${C4E_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    /* =========================================================================
+       GOOGLE DOCS TABLE PARSER & EXAM ENGINE (C4E-SAT + 8 FULL LENGTH TESTS)
        ========================================================================= */
     let activeQuestions = [];
     let userAnswers = [];
     let currentQIndex = 0;
     let timerInterval = null;
     let secondsRemaining = C4E_CONFIG.testDurationMinutes * 60;
-    let studentInfo = { name: "", studentClass: "", phone: "" };
+    let studentInfo = { name: "", studentClass: "", phone: "", testType: "C4E-SAT" };
+    let currentExamIsScholarship = true;
 
     function extractGoogleDocId(url) {
       if (!url) return null;
@@ -1243,7 +1576,6 @@
         targetUrl = `https://docs.google.com/document/d/${docId}/export?format=html`;
       }
 
-      // Try direct fetch first, then CORS-enabled gateways so standard Google Doc share links work in browsers
       const candidateUrls = [
         targetUrl,
         `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
@@ -1261,9 +1593,7 @@
               break;
             }
           }
-        } catch (e) {
-          // Try next gateway
-        }
+        } catch (e) {}
       }
 
       if (!htmlText) throw new Error("Could not fetch Google Doc");
@@ -1275,10 +1605,8 @@
       const parsed = [];
       rows.forEach((row, idx) => {
         const cells = Array.from(row.querySelectorAll("td, th")).map(c => c.innerText.trim());
-        // Expected columns: [Question, Option A, Option B, Option C, Option D, Answer (A/B/C/D), Optional Subject]
         if (cells.length >= 6) {
           const firstCellLower = cells[0].toLowerCase();
-          // Skip header row if present
           if (idx === 0 && (firstCellLower.includes("question") || firstCellLower === "q" || firstCellLower === "s.no")) {
             return;
           }
@@ -1299,7 +1627,8 @@
 
     async function startScholarshipTest() {
       const name = document.getElementById("sat-name").value.trim();
-      const studentClass = document.getElementById("sat-class").value;
+      const classKey = document.getElementById("sat-class").value;
+      const classLabel = document.getElementById("sat-class").selectedOptions[0].text;
       const phone = document.getElementById("sat-phone").value.trim();
 
       if (!name || phone.length < 10) {
@@ -1307,35 +1636,91 @@
         return;
       }
 
-      studentInfo = { name, studentClass, phone };
+      // Select appropriate Google Doc based on class
+      // 11->12 and Dropper share the same doc link
+      const docUrl = (classKey === "10_to_11")
+        ? C4E_CONFIG.scholarshipDoc10to11
+        : C4E_CONFIG.scholarshipDoc11to12;
+
+      if (classKey !== "10_to_11" && (!docUrl || docUrl.trim() === "")) {
+        alert("The Class 11 moving to 12 / Dropper scholarship test paper will be uploaded shortly. Please contact C4E on WhatsApp for the test schedule.");
+        return;
+      }
+
+      studentInfo = { name, studentClass: classLabel, phone, testType: "C4E-SAT" };
+      currentExamIsScholarship = true;
+
       const btn = document.getElementById("start-test-btn");
       const status = document.getElementById("doc-load-status");
       btn.disabled = true;
       btn.innerText = "Loading Question Paper...";
 
       try {
-        if (C4E_CONFIG.googleDocQuestionsUrl && C4E_CONFIG.googleDocQuestionsUrl.trim() !== "") {
+        if (docUrl && docUrl.trim() !== "") {
           status.innerText = "Fetching latest test paper from C4E server...";
-          const docQuestions = await fetchQuestionsFromGoogleDoc(C4E_CONFIG.googleDocQuestionsUrl);
-          activeQuestions = docQuestions || FALLBACK_QUESTIONS;
+          const docQuestions = await fetchQuestionsFromGoogleDoc(docUrl);
+          activeQuestions = docQuestions || FALLBACK_QUESTIONS_10_TO_11;
         } else {
-          activeQuestions = FALLBACK_QUESTIONS;
+          activeQuestions = FALLBACK_QUESTIONS_10_TO_11;
         }
       } catch (err) {
-        console.warn("Using built-in test set:", err);
-        activeQuestions = FALLBACK_QUESTIONS;
+        activeQuestions = FALLBACK_QUESTIONS_10_TO_11;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Start 30-Minute Test Now →";
+        status.innerText = "";
       }
 
+      launchExamEngine("C4E-SAT LIVE", C4E_CONFIG.testDurationMinutes);
+    }
+
+    async function startFullLengthTest(index) {
+      const test = C4E_CONFIG.fullLengthTests.filter(t => t.docUrl && t.docUrl.trim() !== "")[index];
+      if (!test || !test.docUrl) return;
+
+      studentInfo = {
+        name: loggedInStudent ? loggedInStudent.name : "Enrolled Student",
+        studentClass: loggedInStudent ? loggedInStudent.studentClass : "-",
+        phone: loggedInStudent ? loggedInStudent.phone : "-",
+        testType: test.title
+      };
+      currentExamIsScholarship = false;
+
+      switchTab("tab-sat");
+      document.getElementById("sat-intro").style.display = "none";
+      document.getElementById("sat-result").style.display = "none";
+      document.getElementById("sat-exam").style.display = "block";
+      document.getElementById("q-text").innerText = "Loading " + test.title + "...";
+
+      try {
+        const docQuestions = await fetchQuestionsFromGoogleDoc(test.docUrl);
+        if (!docQuestions || docQuestions.length === 0) {
+          alert("Could not load questions from this test document.");
+          resetTestUI();
+          return;
+        }
+        activeQuestions = docQuestions;
+        launchExamEngine(test.title.toUpperCase(), test.durationMinutes || 180);
+      } catch (e) {
+        alert("Unable to load the test paper. Please check internet connection.");
+        resetTestUI();
+      }
+    }
+
+    function launchExamEngine(modeLabel, durationMins) {
       userAnswers = new Array(activeQuestions.length).fill(null);
       currentQIndex = 0;
-      secondsRemaining = C4E_CONFIG.testDurationMinutes * 60;
+      secondsRemaining = durationMins * 60;
 
+      document.getElementById("exam-mode-label").innerText = modeLabel;
       document.getElementById("sat-intro").style.display = "none";
+      document.getElementById("sat-result").style.display = "none";
       document.getElementById("sat-exam").style.display = "block";
 
       buildPalette();
       renderQuestion();
       startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function buildPalette() {
@@ -1348,6 +1733,7 @@
     function updatePalette() {
       activeQuestions.forEach((_, idx) => {
         const dot = document.getElementById(`qdot-${idx}`);
+        if (!dot) return;
         dot.classList.toggle("active", idx === currentQIndex);
         dot.classList.toggle("answered", userAnswers[idx] !== null);
       });
@@ -1356,7 +1742,7 @@
     function renderQuestion() {
       const q = activeQuestions[currentQIndex];
       document.getElementById("q-counter").innerText = `Question ${currentQIndex + 1} of ${activeQuestions.length}`;
-      document.getElementById("q-subject").innerText = q.subject || "C4E-SAT";
+      document.getElementById("q-subject").innerText = q.subject || "C4E TEST";
       document.getElementById("q-text").innerText = q.question;
 
       const labels = ["A", "B", "C", "D"];
@@ -1405,13 +1791,14 @@
     }
 
     function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
       updateTimerUI();
       timerInterval = setInterval(() => {
         secondsRemaining--;
         updateTimerUI();
         if (secondsRemaining <= 0) {
           clearInterval(timerInterval);
-          alert("Time is up! Your C4E-SAT test is being submitted automatically.");
+          alert("Time is up! Your test is being submitted automatically.");
           submitTest();
         }
       }, 1000);
@@ -1449,34 +1836,87 @@
       const maxMarks = activeQuestions.length * 4;
       const percentage = maxMarks > 0 ? Math.max(0, Math.round((totalMarks / maxMarks) * 100)) : 0;
 
-      let scholarshipTier = "15% Merit Scholarship";
-      if (percentage >= 80) scholarshipTier = "75% Chairman's Merit Scholarship";
-      else if (percentage >= 60) scholarshipTier = "50% Merit Scholarship";
-      else if (percentage >= 40) scholarshipTier = "30% Merit Scholarship";
+      // Maximum online scholarship is strictly capped at 50% on tuition fees
+      let scholarshipTier = "15% Tuition Fee Scholarship";
+      if (percentage >= 80) scholarshipTier = "50% Tuition Fee Scholarship";
+      else if (percentage >= 60) scholarshipTier = "40% Tuition Fee Scholarship";
+      else if (percentage >= 40) scholarshipTier = "25% Tuition Fee Scholarship";
 
       document.getElementById("res-student-name").innerText = studentInfo.name;
       document.getElementById("res-student-class").innerText = `${studentInfo.studentClass} | Mob: ${studentInfo.phone}`;
-      document.getElementById("res-scholarship").innerText = `${scholarshipTier} Unlocked!`;
       document.getElementById("res-score").innerText = `${totalMarks}/${maxMarks}`;
       document.getElementById("res-correct").innerText = correct;
       document.getElementById("res-wrong").innerText = wrong;
 
+      if (currentExamIsScholarship) {
+        document.getElementById("res-cert-heading").innerText = "C4E MERIT SCHOLARSHIP CERTIFICATE";
+        document.getElementById("res-scholarship").innerText = `${scholarshipTier} Unlocked!`;
+        document.getElementById("res-validity-note").innerText = "Valid for 2027 Session Admissions at C4E Bulandshahr";
+        document.getElementById("res-offline-note").style.display = "block";
+
+        // Save result to Google Sheet "Admission Test" tab via Apps Script URL (if configured)
+        saveScholarshipResultToSheet({
+          timestamp: new Date().toLocaleString("en-IN"),
+          name: studentInfo.name,
+          studentClass: studentInfo.studentClass,
+          phone: studentInfo.phone,
+          score: `${totalMarks}/${maxMarks}`,
+          correct: correct,
+          wrong: wrong,
+          scholarship: scholarshipTier
+        });
+      } else {
+        document.getElementById("res-cert-heading").innerText = studentInfo.testType.toUpperCase() + " SCORECARD";
+        document.getElementById("res-scholarship").innerText = `${percentage}% Accuracy Achieved`;
+        document.getElementById("res-validity-note").innerText = "C4E Enrolled Student Mock Test Report";
+        document.getElementById("res-offline-note").style.display = "none";
+        document.getElementById("sheet-save-status").innerText = "";
+      }
+
       lastResultSummary =
-        `Hello C4E Team, I completed the C4E-SAT Online Scholarship Test.%0A` +
+        `Hello C4E Team, I completed ${currentExamIsScholarship ? 'the C4E-SAT Online Scholarship Test' : studentInfo.testType}.%0A` +
         `*Name:* ${studentInfo.name}%0A` +
         `*Class:* ${studentInfo.studentClass}%0A` +
         `*Mobile:* ${studentInfo.phone}%0A` +
         `*Score:* ${totalMarks}/${maxMarks} (Correct: ${correct}, Wrong: ${wrong})%0A` +
-        `*Scholarship Unlocked:* ${scholarshipTier}%0A` +
-        `Please guide me for 2027 admission counseling.`;
+        (currentExamIsScholarship ? `*Scholarship Unlocked:* ${scholarshipTier} (Max 50% online)%0A` : ``) +
+        `Please guide me further.`;
 
       document.getElementById("sat-exam").style.display = "none";
       document.getElementById("sat-result").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    async function saveScholarshipResultToSheet(payload) {
+      const statusEl = document.getElementById("sheet-save-status");
+      if (!C4E_CONFIG.scholarshipSaveScriptUrl || !C4E_CONFIG.scholarshipSaveScriptUrl.trim()) {
+        statusEl.innerText = "";
+        return;
+      }
+      statusEl.innerText = "Saving your result to C4E Admission Test records...";
+      try {
+        await fetch(C4E_CONFIG.scholarshipSaveScriptUrl.trim(), {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        statusEl.innerText = "Result recorded successfully!";
+      } catch (e) {
+        statusEl.innerText = "";
+      }
+    }
+
     function claimScholarshipOnWhatsApp() {
       window.open(`https://wa.me/${C4E_CONFIG.whatsappNumber}?text=${lastResultSummary}`, "_blank");
+    }
+
+    function resetTestUI() {
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById("sat-exam").style.display = "none";
+      document.getElementById("sat-result").style.display = "none";
+      document.getElementById("sat-intro").style.display = "block";
+      switchTab("tab-home");
     }
 
     /* =========================================================================
