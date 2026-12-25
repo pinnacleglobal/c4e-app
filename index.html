@@ -1101,7 +1101,7 @@
         <div id="vault-sub-fees" class="vault-subpane" style="display:none;">
           <div class="card">
             <div class="section-title" style="margin-bottom:6px;">Fee Payment History</div>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Fetched live from C4E Fee Collection register for Admission No <strong id="fee-adm-label">-</strong>.</p>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Fetched live from C4E Fees Collection register for Admission No <strong id="fee-adm-label">-</strong>.</p>
             <div id="fees-cards-container">
               <p style="font-size:12.5px; color:var(--muted); text-align:center;">Loading fee records...</p>
             </div>
@@ -1268,12 +1268,12 @@
 
       // 2. Google Sheet ID & Tab Names (Sheet MUST be shared as "Anyone with the link can view")
       // Admission Register Columns: A=Adm No, C=Name, D=Father, E=Phone, F=Class, G=Left?(Yes/No), H=Login Code, I=Fees To Be Submitted
-      // Fee Collection Columns:     B=Adm No, D=Class, E=Amount Received, F=Date of Deposit
+      // Fees Collection Columns:     B=Adm No, D=Class, E=Amount Received, F=Date of Deposit
       // Marks Columns:              B=Adm No, D=Paper Code, E=Subject/Full Test, F=Date, G=Marks Obtained, H=Max Marks
       // Full Test Score Columns:    Saved via Apps Script Web App URL below
       admissionSheetId: "1fE_-7uwqBYE9jo1SuWxKNvkeRidoY2972Cb884Gf9hQ",
       admissionSheetName: "Admission Register",
-      feeSheetName: "Fee Collection",
+      feeSheetName: "Fees Collection",
       marksSheetName: "Marks",
       fullTestScoreSheetName: "Full Test Score",
 
@@ -1673,7 +1673,7 @@
 
       const rows = await fetchSheetCSV(C4E_CONFIG.feeSheetName);
       if (!rows) {
-        container.innerHTML = `<p style="font-size:12.5px; color:var(--muted); text-align:center;">Unable to load Fee Collection sheet right now.</p>`;
+        container.innerHTML = `<p style="font-size:12.5px; color:var(--muted); text-align:center;">Unable to load Fees Collection sheet right now.</p>`;
         return;
       }
 
@@ -1681,7 +1681,7 @@
       let totalPaid = 0;
       const cards = [];
 
-      // Fee Collection: B(1)=Adm No, D(3)=Class, E(4)=Amount Received, F(5)=Date of Deposit
+      // Fees Collection: B(1)=Adm No, D(3)=Class, E(4)=Amount Received, F(5)=Date of Deposit
       for (let i = 1; i < rows.length; i++) {
         const r = rows[i];
         const adm = (r[1] || "").trim().toLowerCase();
